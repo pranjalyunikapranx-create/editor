@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo Editor</title>
+<style>
+body{font-family:sans-serif;background:#111;color:#fff;text-align:center;margin:0;padding:16px}
+canvas{max-width:100%;max-height:60vh;margin:12px 0}
+button,input{font-size:16px;margin:6px;padding:10px}
+</style>
+</head>
+<body>
+<h2>Photo Editor</h2>
+<input type="file" id="file" accept="image/*">
+<br><canvas id="c" width="0" height="0"></canvas><br>
+<label>रोशनी <input type="range" id="light" min="50" max="150" value="100"></label><br>
+<button id="rotate">घुमाएँ</button>
+<button id="bw">Black &amp; White</button>
+<button id="save">Save</button>
+<script>
+const $ = id => document.getElementById(id);
+const c = $('c'), x = c.getContext('2d'), img = new Image();
+let turn = 0, gray = false;
+function draw() {
+  if (!img.width) return;
+  const side = turn % 180 !== 0;
+  const s = Math.min(1, 2000 / Math.max(img.width, img.height));
+  const w = img.width * s, h = img.height * s;
+  c.width = side ? h : w;
+  c.height = side ? w : h;
+  x.filter = 'brightness(' + $('light').value + '%) grayscale(' + (gray ? 1 : 0) + ')';
+  x.translate(c.width / 2, c.height / 2);
+  x.rotate(turn * Math.PI / 180);
+  x.drawImage(img, -w / 2, -h / 2, w, h);
+}
+img.onload = () => { turn = 0; gray = false; $('light').value = 100; draw(); };
+$('file').onchange = e => { if (e.target.files[0]) img.src = URL.createObjectURL(e.target.files[0]); };
+$('light').oninput = draw;
+$('rotate').onclick = () => { turn = (turn + 90) % 360; draw(); };
+$('bw').onclick = () => { gray = !gray; draw(); };
+$('save').onclick = () => {
+  if (!img.width) return alert('पहले फोटो चुनें');
+  const a = document.createElement('a');
+  a.href = c.toDataURL('image/png');
+  a.download = 'photo.png';
+  a.click();
+};
+</script>
+</body>
+  </html>c.height
