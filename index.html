@@ -3,14 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Photo Editor</title>
+<title>Editor</title>
 <style>
-body{font-family:sans-serif;background:#111;color:#fff;text-align:center;margin:0;padding:16px}
-canvas{max-width:100%;max-height:60vh;margin:12px 0}
-button,input{font-size:16px;margin:6px;padding:10px}
+[hidden]{display:none!important}
+body{font-family:sans-serif;background:#e6d9fb;color:#222;text-align:center;margin:0;padding:16px 16px 100px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:480px;margin:auto}
+button{font-size:16px;border:0;border-radius:12px;background:#b3e0fb;color:#222;padding:12px;margin:4px}
+.grid button{height:18vh;min-height:90px;margin:0;font-weight:bold}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;align-items:center;background:#d5c2f7;padding:8px}
+nav .plus{font-size:32px;width:60px;height:60px;border-radius:50%;padding:0}
+canvas{max-width:100%;max-height:55vh;margin:12px 0}
 </style>
 </head>
 <body>
+<div id="home" class="grid">
+<button id="open">Photo Editor</button>
+<button class="soon">Video Editor</button>
+<button class="soon">AI Image</button>
+<button class="soon">AI Video<br>Image to Video</button>
+<button class="soon">Text to Speech</button>
+<button class="soon">Audio Editor</button>
+<button class="soon">AI Script Generator</button>
+<button class="soon">Video Templates</button>
+</div>
+
+<div id="photo" hidden>
+<button id="back">← वापस</button>
 <h2>Photo Editor</h2>
 <input type="file" id="file" accept="image/*">
 <br><canvas id="c" width="0" height="0"></canvas><br>
@@ -18,10 +36,25 @@ button,input{font-size:16px;margin:6px;padding:10px}
 <button id="rotate">घुमाएँ</button>
 <button id="bw">Black &amp; White</button>
 <button id="save">Save</button>
+</div>
+
+<nav>
+<button class="soon">👤 You</button>
+<button class="plus" id="plus" aria-label="Create Project">+</button>
+<button class="soon">📁 History</button>
+</nav>
+
 <script>
 const $ = id => document.getElementById(id);
 const c = $('c'), x = c.getContext('2d'), img = new Image();
 let turn = 0, gray = false;
+function show(editor) {
+  $('home').hidden = editor;
+  $('photo').hidden = !editor;
+}
+$('open').onclick = $('plus').onclick = () => show(true);
+$('back').onclick = () => show(false);
+document.querySelectorAll('.soon').forEach(b => b.onclick = () => alert('यह जल्द आ रहा है'));
 function draw() {
   if (!img.width) return;
   const side = turn % 180 !== 0;
@@ -48,4 +81,4 @@ $('save').onclick = () => {
 };
 </script>
 </body>
-  </html>
+</html>
