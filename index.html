@@ -6,16 +6,19 @@
 <title>Editor</title>
 <style>
 html,body{margin:0;height:100%;overflow:hidden}
-body{font-family:sans-serif;background:#0084ff;color:#222;text-align:center;padding:16px;box-sizing:border-box}
-.grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr);gap:12px;max-width:480px;margin:auto;height:calc(100dvh - 184px)}
-button{font-size:16px;border:0;border-radius:12px;background:#07e0ff;color:#222;padding:12px;margin:0;font-weight:bold}
-nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;align-items:center;background:#006fd6;padding:8px}
-nav button{font-weight:normal}
-nav .plus{font-size:32px;width:60px;height:60px;border-radius:50%;padding:0}
-.crown{position:fixed;right:12px;bottom:94px;font-size:24px;width:50px;height:50px;border-radius:50%;padding:0}
+body{display:flex;flex-direction:column;height:100dvh;font-family:sans-serif;background:#0084ff;color:#222;text-align:center}
+.main{flex:1;min-height:0;display:flex;flex-direction:column;padding:4.4vw 4.4vw 0;box-sizing:border-box}
+.grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr);gap:3.3vw}
+button{font-size:4.4vw;border:0;border-radius:3.3vw;background:#07e0ff;color:#222;padding:3vw;margin:0;font-weight:bold}
+.crownrow{display:flex;justify-content:flex-end;padding:6.7vw 0 5vw}
+.crown{width:13.9vw;height:13.9vw;border-radius:50%;padding:0;font-size:6.7vw}
+nav{display:flex;justify-content:space-around;align-items:center;background:#006fd6;padding:2.2vw}
+nav button{font-weight:normal;padding:2.5vw 4vw}
+nav .plus{width:16.7vw;height:16.7vw;border-radius:50%;padding:0;font-size:8.9vw}
 </style>
 </head>
 <body>
+<div class="main">
 <div class="grid">
 <button>Photo Editor</button>
 <button>Video Editor</button>
@@ -26,8 +29,8 @@ nav .plus{font-size:32px;width:60px;height:60px;border-radius:50%;padding:0}
 <button>AI Script Generator</button>
 <button>Video Templates</button>
 </div>
-
-<button class="crown" aria-label="Premium">👑</button>
+<div class="crownrow"><button class="crown" aria-label="Premium">👑</button></div>
+</div>
 
 <nav>
 <button>👤 You</button>
@@ -39,4 +42,4 @@ nav .plus{font-size:32px;width:60px;height:60px;border-radius:50%;padding:0}
 document.querySelectorAll('button').forEach(b => b.onclick = () => alert('यह जल्द आ रहा है'));
 </script>
 </body>
-</html>
+  </html>
