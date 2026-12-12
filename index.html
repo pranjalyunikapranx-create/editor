@@ -5,80 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Editor</title>
 <style>
-[hidden]{display:none!important}
-body{font-family:sans-serif;background:#e6d9fb;color:#222;text-align:center;margin:0;padding:16px 16px 100px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:480px;margin:auto}
-button{font-size:16px;border:0;border-radius:12px;background:#b3e0fb;color:#222;padding:12px;margin:4px}
-.grid button{height:18vh;min-height:90px;margin:0;font-weight:bold}
-nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;align-items:center;background:#d5c2f7;padding:8px}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font-family:sans-serif;background:#0084ff;color:#222;text-align:center;padding:16px;box-sizing:border-box}
+.grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr);gap:12px;max-width:480px;margin:auto;height:calc(100dvh - 184px)}
+button{font-size:16px;border:0;border-radius:12px;background:#07e0ff;color:#222;padding:12px;margin:0;font-weight:bold}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;align-items:center;background:#006fd6;padding:8px}
+nav button{font-weight:normal}
 nav .plus{font-size:32px;width:60px;height:60px;border-radius:50%;padding:0}
-canvas{max-width:100%;max-height:55vh;margin:12px 0}
+.crown{position:fixed;right:12px;bottom:94px;font-size:24px;width:50px;height:50px;border-radius:50%;padding:0}
 </style>
 </head>
 <body>
-<div id="home" class="grid">
-<button id="open">Photo Editor</button>
-<button class="soon">Video Editor</button>
-<button class="soon">AI Image</button>
-<button class="soon">AI Video<br>Image to Video</button>
-<button class="soon">Text to Speech</button>
-<button class="soon">Audio Editor</button>
-<button class="soon">AI Script Generator</button>
-<button class="soon">Video Templates</button>
+<div class="grid">
+<button>Photo Editor</button>
+<button>Video Editor</button>
+<button>AI Image</button>
+<button>AI Video<br>Image to Video</button>
+<button>Text to Speech</button>
+<button>Audio Editor</button>
+<button>AI Script Generator</button>
+<button>Video Templates</button>
 </div>
 
-<div id="photo" hidden>
-<button id="back">← वापस</button>
-<h2>Photo Editor</h2>
-<input type="file" id="file" accept="image/*">
-<br><canvas id="c" width="0" height="0"></canvas><br>
-<label>रोशनी <input type="range" id="light" min="50" max="150" value="100"></label><br>
-<button id="rotate">घुमाएँ</button>
-<button id="bw">Black &amp; White</button>
-<button id="save">Save</button>
-</div>
+<button class="crown" aria-label="Premium">👑</button>
 
 <nav>
-<button class="soon">👤 You</button>
-<button class="plus" id="plus" aria-label="Create Project">+</button>
-<button class="soon">📁 History</button>
+<button>👤 You</button>
+<button class="plus" aria-label="Create Project">+</button>
+<button>📁 History</button>
 </nav>
 
 <script>
-const $ = id => document.getElementById(id);
-const c = $('c'), x = c.getContext('2d'), img = new Image();
-let turn = 0, gray = false;
-function show(editor) {
-  $('home').hidden = editor;
-  $('photo').hidden = !editor;
-}
-$('open').onclick = $('plus').onclick = () => show(true);
-$('back').onclick = () => show(false);
-document.querySelectorAll('.soon').forEach(b => b.onclick = () => alert('यह जल्द आ रहा है'));
-function draw() {
-  if (!img.width) return;
-  const side = turn % 180 !== 0;
-  const s = Math.min(1, 2000 / Math.max(img.width, img.height));
-  const w = img.width * s, h = img.height * s;
-  c.width = side ? h : w;
-  c.height = side ? w : h;
-  x.filter = 'brightness(' + $('light').value + '%) grayscale(' + (gray ? 1 : 0) + ')';
-  x.translate(c.width / 2, c.height / 2);
-  x.rotate(turn * Math.PI / 180);
-  x.drawImage(img, -w / 2, -h / 2, w, h);
-}
-img.onload = () => { turn = 0; gray = false; $('light').value = 100; draw(); };
-$('file').onchange = e => { if (e.target.files[0]) img.src = URL.createObjectURL(e.target.files[0]); };
-$('light').oninput = draw;
-$('rotate').onclick = () => { turn = (turn + 90) % 360; draw(); };
-$('bw').onclick = () => { gray = !gray; draw(); };
-$('save').onclick = () => {
-  if (!img.width) return alert('पहले फोटो चुनें');
-  const a = document.createElement('a');
-  a.href = c.toDataURL('image/png');
-  a.download = 'photo.png';
-  a.click();
-};
+document.querySelectorAll('button').forEach(b => b.onclick = () => alert('यह जल्द आ रहा है'));
 </script>
 </body>
 </html>
